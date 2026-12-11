@@ -1,0 +1,13 @@
+{
+  "name": "font-creator-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor tipográfico paramétrico, exportador TTF/OTF e estúdio interativo em TypeScript puro.",
+  "scripts": {
+    "typecheck": "npx --yes typescript --noEmit",
+    "test": "node --test src/core/__tests__/bezier.test.ts src/core/__tests__/winding.test.ts src/core/__tests__/stroke-expand.test.ts src/core/__tests__/optical-and-rules.test.ts src/core/__tests__/vector-ops.test.ts src/core/__tests__/svg-and-dna.test.ts src/core/__tests__/generator.test.ts src/core/__tests__/specimen.test.ts src/core/__tests__/boolean-ops.test.ts src/core/__tests__/knife-and-cleanup.test.ts src/core/__tests__/history.test.ts src/core/__tests__/export-and-kerning.test.ts src/core/__tests__/studio-state.test.ts src/core/__tests__/canvas-tools.test.ts src/core/__tests__/markdo-core.test.ts src/core/__tests__/foundry-export.test.ts",
+    "studio": "node scripts/studio-server.ts",
+    "build:studio": "node scripts/build-studio.ts"
+  }
+}
