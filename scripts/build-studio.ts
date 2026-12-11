@@ -44,9 +44,8 @@ async function buildStudio(): Promise<void> {
     } else if (file.endsWith(path.join('studio', 'index.html'))) {
       const html = await fs.readFile(file, 'utf8');
       const builtHtml = html
-        .replace('./src/studio/main.ts', './src/studio/main.js')
-        .replace('/src/studio/main.ts', './src/studio/main.js')
-        .replace('/src/studio/styles.css', './src/studio/styles.css');
+        .replace(/src=["']\.?\/src\/studio\/main\.ts["']/g, 'src="./src/studio/main.js"')
+        .replace(/href=["']\.?\/src\/studio\/styles\.css["']/g, 'href="./src/studio/styles.css"');
       await fs.writeFile(path.join(OUT_DIR, 'index.html'), builtHtml, 'utf8');
     } else if (file.endsWith(path.join('studio', 'styles.css'))) {
       const destCss = path.join(OUT_DIR, 'src', rel);
